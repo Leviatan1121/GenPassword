@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    outline: 0;
+    /* PREVENT SCROLL BY DEFAULT */
+    overflow: hidden;
+    /* INNER BORDER */
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    /* BUTTON FORMAT */
+    background-color: transparent;
+    /* LINK FORMAT */
+    color: inherit;
+    text-decoration-line: none;
+    /* PREVENT FLEX SHRINK */
+    flex-shrink: 0;
+    user-select: none;
+}
+
+/* #region /***** SCROLLBAR *****/
+.scroll--hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scroll--hidden::-webkit-scrollbar {
+    display: none;
+}
+
+/* #endregion */
+
+html,
+body,
+#wrapper {
+    width: 100%;
+    height: 100%;
+    background: #222;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* #region /***** MAIN *****/
+#wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+main {
+    background: #333;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 90%;
+}
+
+main header {
+    padding: 15px;
+}
+
+main section {
+    text-align: center;
+    padding: 0 15px 15px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+main section #length {
+    width: 50px;
+}
+
+main section #length:invalid {
+    color: red;
+}
+
+main section button {
+    padding: 10px 12.5px;
+    border-radius: 10px;
+    background: #444;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+main section button.inactive {
+    background: #222;
+    color: #666;
+    text-decoration: line-through;
+}
+
+main output {
+    background: black;
+    padding: 7.5px 10px;
+    max-width: 75vw;
+    font-size: large;
+    font-family: monospace;
+    white-space: nowrap;
+    cursor: copy;
+    text-overflow: ellipsis;
+}
+
+main output.disabled {
+    cursor: not-allowed;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+main output.disabled::before {
+    content: '[ GENERATED PASSWORD ]';
+}
+
+main output:hover {
+    overflow-x: auto;
+    text-overflow: unset;
+}
+
+/* #endregion */
+
+/* #region /***** RESPONSIVE *****/
+.horizontal output {
+    max-width: 25vw;
+}
+
+/* #endregion */
